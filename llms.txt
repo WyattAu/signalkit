@@ -1,0 +1,16 @@
+# signalkit
+
+> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [signalkit](https://docs.rs/signalkit): v?, 
+- [signalkit-core](https://docs.rs/signalkit-core): v?, 
+- [signalkit-integrity](https://docs.rs/signalkit-integrity): v?, 
+
+## Docs
+
+- [signalkit site](https://signalkit.wyattau.com/)
+- [Source](https://github.com/WyattAu/signalkit)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
