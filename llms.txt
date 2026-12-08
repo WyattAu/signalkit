@@ -14,3 +14,11 @@
 - [Source](https://github.com/WyattAu/signalkit)
 - [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
 - [Estate tools](https://tools.wyattau.com/)
+
+## Related estate sites
+
+- [cal-model](https://cal-model.wyattau.com/): same estate area, A2L calibration data model and session layer; publishes cal-model. Added 2026-10
+- [dsp-spectral](https://dsp-spectral.wyattau.com/): same estate area, Spectral audio analysis and restoration; publishes dsp-spectral. Added 2026-10-0
+- [a2l-parse](https://a2l-parse.wyattau.com/): same estate area, ASAP2/A2L parser.
+- [api-types](https://api-types.wyattau.com/): same estate area, Shared API types.
+- [app-error](https://app-error.wyattau.com/): same estate area, Publishes error-classify + derive.
