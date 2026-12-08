@@ -1,12 +1,12 @@
 # signalkit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Snapshot, store, and score any counter: umbrella crate for signalkit-core + signalkit-integrity. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [signalkit](https://docs.rs/signalkit): v?, 
-- [signalkit-core](https://docs.rs/signalkit-core): v?, 
-- [signalkit-integrity](https://docs.rs/signalkit-integrity): v?, 
+- [signalkit](https://docs.rs/signalkit): v0.3.0, Snapshot, store, and score any counter: umbrella crate for signalkit-core + signalkit-integrity
+- [signalkit-core](https://docs.rs/signalkit-core): v0.3.0, Subject/observation snapshot store and clamped velocity scoring
+- [signalkit-integrity](https://docs.rs/signalkit-integrity): v0.3.1, Snapshot, store, and score any counter: subjects/observations engine + engagement-integrity signals
 
 ## Docs
 
