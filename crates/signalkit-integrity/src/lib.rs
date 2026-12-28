@@ -17,6 +17,7 @@
 use signalkit_core::model::SourceKind;
 use signalkit_core::store::Store;
 use signalkit_core::Result;
+use units::time;
 
 /// How suspicious a fork ratio is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -282,10 +283,10 @@ pub fn trust_rows(store: &Store, window_days: u32, min_stars: i64) -> Result<Vec
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_secs() as i64)
             .unwrap_or(0);
-        secs / 86_400
+        secs / time::SECS_PER_DAY as i64 // const is u64; epoch-days math stays i64
     };
 
-    let window_secs = i64::from(window_days) * 86_400;
+    let window_secs = i64::from(window_days) * time::SECS_PER_DAY as i64; // const is u64; windows bind as i64
     store.with_conn(|conn| {
         let mut stmt = conn.prepare(
             "
@@ -379,7 +380,7 @@ pub fn name_clones(
     min_orgs: usize,
     min_ratio_pct: f64,
 ) -> Result<Vec<NameCloneGroup>> {
-    let window_secs = i64::from(window_days) * 86_400;
+    let window_secs = i64::from(window_days) * time::SECS_PER_DAY as i64; // const is u64; windows bind as i64
     store.with_conn(|conn| {
         let mut stmt = conn.prepare(
             "
@@ -464,7 +465,7 @@ pub struct ForkFlag {
 /// # Errors
 /// Propagates store failures.
 pub fn fork_flags(store: &Store, window_days: u32, min_stars: i64) -> Result<Vec<ForkFlag>> {
-    let window_secs = i64::from(window_days) * 86_400;
+    let window_secs = i64::from(window_days) * time::SECS_PER_DAY as i64; // const is u64; windows bind as i64
     store.with_conn(|conn| {
         let mut stmt = conn.prepare(
             "
@@ -627,7 +628,7 @@ mod tests {
             .insert_observation(id, &obs(0, stars - v_day as i64, forks / 2))
             .unwrap();
         store
-            .insert_observation(id, &obs(86_400, stars, forks))
+            .insert_observation(id, &obs(time::SECS_PER_DAY as i64, stars, forks))
             .unwrap();
     }
 

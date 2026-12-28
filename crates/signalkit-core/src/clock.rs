@@ -5,6 +5,7 @@
 //! can drive collection deterministically with `clock_kit::MockClock`.
 
 use clock_kit::Clock;
+use units::time;
 
 /// Nanoseconds in one second.
 const NANOS_PER_SEC: u64 = 1_000_000_000;
@@ -26,7 +27,7 @@ pub fn unix_seconds(clock: &dyn Clock) -> i64 {
 /// pulled in for one string.
 #[must_use]
 pub fn iso_date_from_unix(secs: i64) -> String {
-    let days = secs.div_euclid(86_400);
+    let days = secs.div_euclid(time::SECS_PER_DAY as i64); // const is u64; i64 keeps pre-1970 math negative-safe
     let z = days + 719_468;
     let era = z.div_euclid(146_097);
     let doe = z.rem_euclid(146_097);
@@ -80,7 +81,7 @@ mod tests {
     fn iso_dates_match_known_days() {
         assert_eq!(iso_date_from_unix(0), "1970-01-01");
         assert_eq!(iso_date_from_unix(86_399), "1970-01-01");
-        assert_eq!(iso_date_from_unix(86_400), "1970-01-02");
+        assert_eq!(iso_date_from_unix(time::SECS_PER_DAY as i64), "1970-01-02");
         // 2026-10-17 00:00:00 UTC
         assert_eq!(iso_date_from_unix(1_792_214_400), "2026-10-17");
     }

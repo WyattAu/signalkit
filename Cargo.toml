@@ -41,6 +41,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 tracing = "0.1"
+units-kit = "0.2"
 
 [profile.release]
 lto = "thin"

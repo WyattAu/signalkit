@@ -12,6 +12,7 @@ use std::path::Path;
 use std::sync::{Mutex, MutexGuard};
 
 use rusqlite::{params, Connection, OptionalExtension};
+use units::time;
 
 use crate::error::{Result, TrendError};
 use crate::model::{
@@ -494,7 +495,7 @@ impl Store {
     /// # Errors
     /// Propagates SQLite failures.
     pub fn velocity_rows(&self, window_days: u32, limit: u32) -> Result<Vec<VelocityRow>> {
-        let window_secs = i64::from(window_days) * 86_400;
+        let window_secs = i64::from(window_days) * time::SECS_PER_DAY as i64; // const is u64; windows bind as i64
         let conn = self.lock()?;
         let mut stmt = conn
             .prepare(
@@ -566,7 +567,7 @@ impl Store {
         min_days: i64,
         limit: u32,
     ) -> Result<Vec<crate::model::PersistentRow>> {
-        let window_secs = i64::from(window_days) * 86_400;
+        let window_secs = i64::from(window_days) * time::SECS_PER_DAY as i64; // const is u64; windows bind as i64
         self.with_conn(|conn| {
             let mut stmt = conn.prepare(
                 "
@@ -635,7 +636,7 @@ impl Store {
     /// # Errors
     /// Propagates store failures.
     pub fn daily_scores(&self, window_days: u32) -> Result<Vec<crate::model::DailyScore>> {
-        let window_secs = i64::from(window_days) * 86_400;
+        let window_secs = i64::from(window_days) * time::SECS_PER_DAY as i64; // const is u64; windows bind as i64
         self.with_conn(|conn| {
             let mut stmt = conn.prepare(
                 "
@@ -840,9 +841,9 @@ mod tests {
             .upsert_subject(&subject(SourceKind::HnStory, "42", None, &[]))
             .unwrap();
         store.insert_observation(slow, &obs(0, 100)).unwrap();
-        store.insert_observation(slow, &obs(86_400, 110)).unwrap(); // +10/day
+        store.insert_observation(slow, &obs(time::SECS_PER_DAY as i64, 110)).unwrap(); // +10/day
         store.insert_observation(fast, &obs(0, 100)).unwrap();
-        store.insert_observation(fast, &obs(86_400, 170)).unwrap(); // +70/day
+        store.insert_observation(fast, &obs(time::SECS_PER_DAY as i64, 170)).unwrap(); // +70/day
 
         let rows = store.velocity_rows(14, 10).unwrap();
         assert_eq!(rows.len(), 2);
@@ -863,7 +864,7 @@ mod tests {
                 &["serialization"],
             ))
             .unwrap();
-        store.insert_observation(id, &obs(86_400, 5_000)).unwrap();
+        store.insert_observation(id, &obs(time::SECS_PER_DAY as i64, 5_000)).unwrap();
         let rows = store.velocity_rows(14, 10).unwrap();
         assert_eq!(rows.len(), 1);
         assert!((rows[0].velocity_per_day - 0.0).abs() < 1e-9);
@@ -887,7 +888,7 @@ mod tests {
         store.insert_observation(id, &obs(0, 100)).unwrap();
         store.insert_observation(id, &obs(3_600, 150)).unwrap();
         // Day 2.
-        store.insert_observation(id, &obs(86_400, 400)).unwrap();
+        store.insert_observation(id, &obs(time::SECS_PER_DAY as i64, 400)).unwrap();
         // Day 3.
         store.insert_observation(id, &obs(172_800, 900)).unwrap();
 
@@ -1001,9 +1002,9 @@ mod tests {
             ("a/.github", 250, 240, 0),
             ("b/.github", 250, 100, 0),
             ("clean/repo", 5_000, 300, 0),
-            ("a/.github", 260, 255, 86_400),
-            ("b/.github", 260, 240, 86_400),
-            ("c/.github", 270, 265, 86_400),
+            ("a/.github", 260, 255, time::SECS_PER_DAY as i64),
+            ("b/.github", 260, 240, time::SECS_PER_DAY as i64),
+            ("c/.github", 270, 265, time::SECS_PER_DAY as i64),
         ] {
             let id = store
                 .upsert_subject(&subject(SourceKind::GithubRepo, key, None, &[]))

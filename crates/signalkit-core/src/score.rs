@@ -219,13 +219,14 @@ mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
     use super::*;
+    use units::time;
 
     #[test]
     fn velocity_scales_with_window() {
         // 70 stars over 1 day = 70/day.
-        assert!((velocity_per_day(0, 70, 86_400) - 70.0).abs() < 1e-9);
+        assert!((velocity_per_day(0, 70, time::SECS_PER_DAY as i64) - 70.0).abs() < 1e-9);
         // 70 stars over 7 days = 10/day.
-        assert!((velocity_per_day(0, 70, 7 * 86_400) - 10.0).abs() < 1e-9);
+        assert!((velocity_per_day(0, 70, 7 * time::SECS_PER_DAY as i64) - 10.0).abs() < 1e-9);
     }
 
     #[test]
@@ -237,7 +238,7 @@ mod tests {
 
     #[test]
     fn velocity_can_be_negative() {
-        assert!((velocity_per_day(100, 90, 86_400) + 10.0).abs() < 1e-9);
+        assert!((velocity_per_day(100, 90, time::SECS_PER_DAY as i64) + 10.0).abs() < 1e-9);
     }
 
     #[test]
