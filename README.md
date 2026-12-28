@@ -24,3 +24,12 @@ layers.
 
 [![CI](https://github.com/WyattAu/signalkit/actions/workflows/ci.yml/badge.svg)](https://github.com/WyattAu/signalkit/actions/workflows/ci.yml)
 Apache-2.0.
+
+## Where the truth lives
+
+| Concern | File |
+|---|---|
+| Estate signal verdicts and design notes | `README.md` |
+| Behavior requirements | `REQUIREMENTS.md` |
+| Workspace members | `crates/` |
+| Workspace manifest | `Cargo.toml` |
